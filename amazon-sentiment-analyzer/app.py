@@ -15,7 +15,7 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 RESULT_DIR.mkdir(exist_ok=True)
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 32 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024
 app.config["UPLOAD_FOLDER"] = str(UPLOAD_DIR)
 ALLOWED_EXTENSIONS = {"csv"}
 
@@ -25,7 +25,10 @@ NEGATIVE_WORDS = ["bad", "poor", "terrible", "awful", "broken", "disappointing",
 reviews = []
 latest_result_file = None
 
-TEXT_COLUMN_CANDIDATES = ["text", "review", "review_text", "content", "body", "review_body"]
+TEXT_COLUMN_CANDIDATES = [
+    "text", "review", "review_text", "content", "body", "review_body",
+    "description", "summary", "features", "title"
+]
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -50,7 +53,7 @@ def load_csv(path):
             raise ValueError("CSV tidak memiliki header kolom.")
         text_column = find_text_column(reader.fieldnames)
         if not text_column:
-            raise ValueError("Kolom ulasan tidak ditemukan. Gunakan nama kolom seperti text, review, review_text, content, atau body.")
+            raise ValueError("Kolom teks tidak ditemukan. Gunakan nama seperti text, review, review_text, description, summary, features, atau title.")
         rows = []
         for row in reader:
             text = (row.get(text_column) or "").strip()

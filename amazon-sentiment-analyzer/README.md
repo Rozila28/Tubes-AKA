@@ -21,8 +21,9 @@ Aplikasi web untuk mendeteksi kata sentimen pada ulasan produk menggunakan algor
 7. Buka `http://127.0.0.1:5000`
 
 ## Format CSV
-CSV harus memiliki header. Kolom teks ulasan dapat bernama salah satu dari:
-`text`, `review`, `review_text`, `content`, `body`, `review_body`.
+CSV harus memiliki header. Kolom teks yang digunakan dipilih berdasarkan prioritas berikut:
+`text`, `review`, `review_text`, `content`, `body`, `review_body`, `description`, `summary`, `features`, `title`.
+Untuk dataset produk tanpa ulasan, kolom seperti `description`, `summary`, atau `features` dapat digunakan sebagai teks yang dianalisis.
 
 Contoh:
 ```csv
