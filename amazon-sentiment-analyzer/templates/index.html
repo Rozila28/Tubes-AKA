@@ -58,7 +58,7 @@
         <div class="run-row"><div><label for="dataLimit">Jumlah ulasan diproses</label><input id="dataLimit" type="number" min="1" value="5000"></div><button id="analyzeBtn" class="primary-btn">▶ Jalankan Analisis</button></div>
         <p id="analysisMessage" class="message"></p>
       </div>
-      <div class="panel table-panel"><div class="panel-heading"><div><h3>Hasil Deteksi</h3><p class="muted">Sampel hasil analisis ulasan.</p></div><button id="downloadBtn" class="secondary-btn">↓ Download CSV</button></div>
+      <div class="panel table-panel"><div class="panel-heading"><div><h3>Hasil Deteksi</h3><p class="muted">Hanya ulasan yang memuat kata dari kamus pencarian ditampilkan.</p></div><button id="downloadBtn" class="secondary-btn">↓ Download CSV</button></div>
         <div class="table-scroll"><table><thead><tr><th>Ulasan</th><th>Positif</th><th>Negatif</th><th>Hasil</th></tr></thead><tbody id="resultBody"><tr><td colspan="4" class="empty-cell">Belum ada hasil analisis.</td></tr></tbody></table></div>
       </div>
     </section>
@@ -69,6 +69,10 @@
         <article class="stat-card"><p>Waktu Eksekusi</p><strong id="timeStat">0 ms</strong><small>Waktu proses analisis</small></article>
         <article class="stat-card"><p>Perbandingan Karakter</p><strong id="comparisonStat">0</strong><small>Total operasi pencocokan</small></article>
         <article class="stat-card"><p>Kata Terdeteksi</p><strong id="matchStat">0</strong><small>Total kemunculan kata</small></article>
+      </div>
+      <div class="panel chart-panel">
+        <div class="panel-heading"><div><h3>Kurva Akumulasi Kata yang Cocok</h3><p class="muted">Jumlah kumulatif kata positif dan negatif yang ditemukan pada ulasan.</p></div><span class="tag">Line chart</span></div>
+        <div class="chart-wrap line-chart-wrap"><canvas id="sentimentTrendChart"></canvas><div id="trendChartEmpty" class="chart-empty">Jalankan analisis untuk melihat kurva sentimen.</div></div>
       </div>
       <div class="panel note-panel"><h3>Kompleksitas Teoretis</h3><div class="complexity">O(n × m)</div><p><b>n</b> adalah panjang teks dan <b>m</b> adalah panjang pattern. Pada implementasi ini, setiap kata dalam kamus dicari satu per satu pada setiap ulasan.</p></div>
     </section>
